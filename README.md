@@ -18,7 +18,6 @@
 - [Архитектура](#архитектура)
 - [Документация: что где лежит](#документация-что-где-лежит)
 - [Что проверено и с каким результатом](#что-проверено-и-с-каким-результатом)
-- [CI](#ci)
 - [Команды](#команды)
 - [Ограничения](#ограничения)
 
@@ -44,7 +43,6 @@
 | Тесты | pytest, pytest-cov, Playwright (Page Object) |
 | Нагрузка | Locust |
 | Линтер | ruff |
-| CI | GitHub Actions |
 
 ## Быстрый старт
 
@@ -105,18 +103,18 @@ flask --app app run --debug       # http://127.0.0.1:5000
 
 ## Документация: что где лежит
 
-Папки названы по смыслу, а не по номерам лабораторных: ищешь ответ на вопрос — идёшь в папку,
-которая отвечает на этот вопрос.
+Документы разложены по папкам лабораторий `lr1`…`lr5`, а общие для всех лабораторных
+материалы (`docs/`, `archive/`) остались на своих местах.
 
 | Папка | На какой вопрос отвечает | Ключевые файлы |
 |---|---|---|
-| [`docs/requirements/`](docs/requirements/README.md) | **что система должна делать** | [SRS](docs/requirements/SRS_finance.md), [диаграммы состояний](docs/requirements/STATE_DIAGRAM.md), [реестр дефектов](docs/requirements/ISSUES.md) |
-| [`docs/test-design/`](docs/test-design/README.md) | **как мы это проверяем** | [план тестирования](docs/test-design/TEST_PLAN.md), [чек-лист](docs/test-design/CHECKLIST.md), [52 тест-кейса](docs/test-design/TEST_CASES.md) |
-| [`docs/test-results/`](docs/test-results/README.md) | **что получилось** | [результаты и метрики](docs/test-results/TEST_RESULTS.md), [отчёты о дефектах](docs/test-results/DEFECT_REPORTS.md), [покрытие](docs/test-results/COVERAGE.md), [скриншоты](docs/test-results/screenshots/) |
-| [`docs/api-security/`](docs/api-security/README.md) | **как проверен HTTP-слой и права** | [API и Postman](docs/api-security/API_TESTING.md), [безопасность](docs/api-security/SECURITY.md), [коллекция](docs/api-security/postman/) |
-| [`docs/ui-compatibility/`](docs/ui-compatibility/README.md) | **как выглядит и работает в браузерах** | [матрица «проверка × браузер»](docs/ui-compatibility/COMPATIBILITY.md) |
-| [`docs/performance/`](docs/performance/README.md) | **сколько выдерживает** | [план нагрузки](docs/performance/LOAD_PLAN.md), [результаты и график](docs/performance/LOAD_RESULTS.md) |
-| [`docs/engineering/`](docs/engineering/README.md) | **какое качество кода и связей** | [линтер](docs/engineering/LINTING.md), [матрица трассируемости](docs/engineering/TRACEABILITY.md) |
+| [`lr1/requirements/`](lr1/requirements/README.md) | **что система должна делать** | [SRS](lr1/requirements/SRS_finance.md), [диаграммы состояний](lr1/requirements/STATE_DIAGRAM.md), [реестр дефектов](lr1/requirements/ISSUES.md) |
+| [`lr3/test-design/`](lr3/test-design/README.md) | **как мы это проверяем** | [план тестирования](lr3/test-design/TEST_PLAN.md), [чек-лист](lr3/test-design/CHECKLIST.md), [52 тест-кейса](lr3/test-design/TEST_CASES.md) |
+| [`lr3/test-results/`](lr3/test-results/README.md) | **что получилось** | [результаты и метрики](lr3/test-results/TEST_RESULTS.md), [отчёты о дефектах](lr3/test-results/DEFECT_REPORTS.md), [покрытие](lr2/COVERAGE.md), [скриншоты](lr3/test-results/screenshots/) |
+| [`lr4/api-security/`](lr4/api-security/README.md) | **как проверен HTTP-слой и права** | [API и Postman](lr4/api-security/API_TESTING.md), [безопасность](lr4/api-security/SECURITY.md), [коллекция](lr4/api-security/postman/) |
+| [`lr4/ui-compatibility/`](lr4/ui-compatibility/README.md) | **как выглядит и работает в браузерах** | [матрица «проверка × браузер»](lr4/ui-compatibility/COMPATIBILITY.md) |
+| [`lr5/performance/`](lr5/performance/README.md) | **сколько выдерживает** | [план нагрузки](lr5/performance/LOAD_PLAN.md), [результаты и график](lr5/performance/LOAD_RESULTS.md) |
+| [`lr5/engineering/`](lr5/engineering/README.md) | **какое качество кода и связей** | [линтер](lr5/engineering/LINTING.md), [матрица трассируемости](lr5/engineering/TRACEABILITY.md) |
 | [`archive/`](archive/README.md) | **как это устроено и как объяснять** | 6 разборов лабораторных: план и по одному на каждую |
 | [`docs/internal/`](docs/internal/README.md) | служебное | журнал изменений, разведка, стартовый промпт |
 | [`docs/ВОПРОСЫ_И_ОТВЕТЫ.md`](docs/ВОПРОСЫ_И_ОТВЕТЫ.md) | теория к защите | все вопросы списка + дополнительные, с ответами |
@@ -125,27 +123,17 @@ flask --app app run --debug       # http://127.0.0.1:5000
 
 | Проверка | Результат | Где смотреть |
 |---|---|---|
-| Требования | 4 бизнес-требования, 5 сценариев, 16 FR, 6 NFR, у каждого способ проверки | [SRS](docs/requirements/SRS_finance.md) |
-| Дефекты | 18 найдено (4 критических, 7 высоких), все исправлены | [ISSUES](docs/requirements/ISSUES.md) |
+| Требования | 4 бизнес-требования, 5 сценариев, 16 FR, 6 NFR, у каждого способ проверки | [SRS](lr1/requirements/SRS_finance.md) |
+| Дефекты | 18 найдено (4 критических, 7 высоких), все исправлены | [ISSUES](lr1/requirements/ISSUES.md) |
 | Автотесты | 267 (148 модульных, 114 интеграционных, 5 сценарных) + 15 браузерных | [`tests/`](tests/) |
-| Покрытие кода | 94,69 % при пороге 70 % | [COVERAGE](docs/test-results/COVERAGE.md) |
-| Тест-кейсы | 52, пройдены все, TSP 100 % | [TEST_RESULTS](docs/test-results/TEST_RESULTS.md) |
-| Совместимость | Chromium, Firefox, WebKit — 15 проверок, все зелёные | [COMPATIBILITY](docs/ui-compatibility/COMPATIBILITY.md) |
-| API | 37 запросов, 57 проверок, 0 провалов | [API_TESTING](docs/api-security/API_TESTING.md) |
-| Безопасность | 14 проверок: IDOR, прямой URL, ошибки без стека, логирование | [SECURITY](docs/api-security/SECURITY.md) |
-| Нагрузка | 20 пользователей: p95 340 мс, 0 % ошибок; деградация с 80 | [LOAD_RESULTS](docs/performance/LOAD_RESULTS.md) |
-| Линтер | `ruff check .` — чисто | [LINTING](docs/engineering/LINTING.md) |
-| Трассируемость | 22/22 требования покрыты тестами | [TRACEABILITY](docs/engineering/TRACEABILITY.md) |
-
-## CI
-
-[`.github/workflows/ci.yml`](.github/workflows/ci.yml) — три задачи на push и pull request:
-
-1. **линтер** — `ruff check .`;
-2. **тесты и покрытие** — `pytest --cov`, отчёт `coverage.xml` уходит в артефакты;
-3. **браузерные тесты** — `playwright install --with-deps chromium` и `pytest -m ui`.
-
-Конвейер запускается на GitHub; локально выполняются те же команды вручную.
+| Покрытие кода | 94,69 % при пороге 70 % | [COVERAGE](lr2/COVERAGE.md) |
+| Тест-кейсы | 52, пройдены все, TSP 100 % | [TEST_RESULTS](lr3/test-results/TEST_RESULTS.md) |
+| Совместимость | Chromium, Firefox, WebKit — 15 проверок, все зелёные | [COMPATIBILITY](lr4/ui-compatibility/COMPATIBILITY.md) |
+| API | 37 запросов, 57 проверок, 0 провалов | [API_TESTING](lr4/api-security/API_TESTING.md) |
+| Безопасность | 14 проверок: IDOR, прямой URL, ошибки без стека, логирование | [SECURITY](lr4/api-security/SECURITY.md) |
+| Нагрузка | 20 пользователей: p95 340 мс, 0 % ошибок; деградация с 80 | [LOAD_RESULTS](lr5/performance/LOAD_RESULTS.md) |
+| Линтер | `ruff check .` — чисто | [LINTING](lr5/engineering/LINTING.md) |
+| Трассируемость | 22/22 требования покрыты тестами | [TRACEABILITY](lr5/engineering/TRACEABILITY.md) |
 
 ## Команды
 
@@ -156,7 +144,7 @@ flask --app app run --debug       # http://127.0.0.1:5000
 | Покрытие | `pytest --cov --cov-report=term-missing --cov-report=html` |
 | Браузерные тесты | `pytest -m ui` (нужен `playwright install chromium`) |
 | Другой браузер | `UI_BROWSER=firefox pytest -m ui` |
-| API-коллекция | `newman run docs/api-security/postman/FinanceSystem.postman_collection.json -e docs/api-security/postman/local.postman_environment.json` |
+| API-коллекция | `newman run lr4/api-security/postman/FinanceSystem.postman_collection.json -e lr4/api-security/postman/local.postman_environment.json` |
 | Нагрузка | `locust -f load/locustfile.py --headless -u 20 -r 20 -t 20s --host http://127.0.0.1:5005` |
 | Отчёт по нагрузке | `python tools/load_report.py` |
 | Линтер | `ruff check .` |

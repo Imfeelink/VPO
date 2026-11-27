@@ -3,17 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#04241f">
   <title>{% block title %}Финансовая система{% endblock %}</title>
   <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   <script src="{{ url_for('static', filename='app.js') }}" defer></script>
 </head>
 <body>
+<div class="page">
+
 <header class="topbar">
-  <a class="logo" href="{{ url_for('index') }}" title="На главную">
-    <span class="logo-mark" aria-hidden="true">₽</span>
-    <span class="logo-text">Финансовая система</span>
-  </a>
+  <div class="topbar-main">
+    <a class="logo" href="{{ url_for('index') }}" title="На главную">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+          <path d="M10 4v16M10 4h5a3.5 3.5 0 0 1 0 7h-5M6.4 13.8h11.2"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="logo-text">
+        <span class="logo-title">Финансовая система</span>
+        <span class="logo-subtitle">счета, вклады и зарплатные проекты</span>
+      </span>
+    </a>
+
+    {% if g.user %}
+    <div class="userbox">
+      <span class="avatar" aria-hidden="true">{{ (g.user.full_name or g.user.username)[:1] | upper }}</span>
+      <span class="user-meta">
+        <span class="user-name">{{ g.user.full_name or g.user.username }}</span>
+        <span class="badge badge-role">{{ g.user.role_title }}</span>
+      </span>
+      <form method="post" action="{{ url_for('auth.logout') }}" class="inline-form">
+        <button type="submit" class="button button-ghost button-small">Выйти</button>
+      </form>
+    </div>
+    {% endif %}
+  </div>
 
   {% if g.user %}
   <nav class="nav" aria-label="Основная навигация">
@@ -32,14 +59,6 @@
       <a href="{{ url_for('admin.logs') }}" class="{% if request.path.startswith('/admin') %}active{% endif %}">Журнал</a>
     {% endif %}
   </nav>
-
-  <div class="userbox">
-    <span class="user-name">{{ g.user.full_name or g.user.username }}</span>
-    <span class="badge badge-role">{{ g.user.role_title }}</span>
-    <form method="post" action="{{ url_for('auth.logout') }}" class="inline-form">
-      <button type="submit" class="link-button">Выйти</button>
-    </form>
-  </div>
   {% endif %}
 </header>
 
@@ -58,8 +77,12 @@
 </main>
 
 <footer class="footer">
-  <span>Учебный проект: «Управление финансовой системой»</span>
-  <span>Flask · SQLite · Flask-SQLAlchemy</span>
+  <div class="footer-inner">
+    <span class="footer-brand">Финансовая система</span>
+    <span>Учебный проект · Flask · SQLite · Flask-SQLAlchemy</span>
+  </div>
 </footer>
+
+</div>
 </body>
 </html>

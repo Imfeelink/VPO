@@ -29,10 +29,10 @@ logs/
 finance_copy.db
 
 # временные файлы скриптов отчётности
-docs/test-results/_screenshots.db
-docs/api-security/_security.db
-docs/api-security/_security.log
-docs/ui-compatibility/_compat.db
+lr3/test-results/_screenshots.db
+lr4/api-security/_security.db
+lr4/api-security/_security.log
+lr4/ui-compatibility/_compat.db
 
 # отчёт прогона тестов — часть отчёта ЛР3, исключение из *.log
-!docs/test-results/test-run.log
+!lr3/test-results/test-run.log
